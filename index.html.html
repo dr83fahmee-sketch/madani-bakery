@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Keuangan - Madani Bakery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-amber-700 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Madani Bakery</h1>
+                <p class="text-amber-100 text-xs sm:text-sm">Aplikasi Laporan Keuangan & Buku Kas</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="printReport()" class="inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium px-3 py-2 rounded-lg transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    Cetak
+                </button>
+                <button id="btn-login" onclick="openLoginModal()" class="inline-flex items-center gap-1.5 bg-white text-amber-800 hover:bg-amber-50 text-sm font-semibold px-3 py-2 rounded-lg transition shadow-sm">
+                    Login Admin
+                </button>
+                <button id="btn-password" onclick="openPasswordModal()" class="hidden inline-flex items-center gap-1.5 bg-amber-800 hover:bg-amber-900 text-white text-sm font-medium px-3 py-2 rounded-lg transition">
+                    Password
+                </button>
+                <button id="btn-logout" onclick="logoutAdmin()" class="hidden inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium px-3 py-2 rounded-lg transition">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Navigasi Tab & Filter Periode -->
+        <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <nav class="flex flex-wrap gap-1.5">
+                <button id="btn-ringkasan" onclick="switchTab('ringkasan')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-600 text-white shadow-sm transition">Ringkasan</button>
+                <button id="btn-labarugi" onclick="switchTab('labarugi')" class="px-4 py-2 rounded-lg text-sm font-semibold text-stone-600 hover:bg-stone-100 transition">Laba Rugi</button>
+                <button id="btn-neraca" onclick="switchTab('neraca')" class="px-4 py-2 rounded-lg text-sm font-semibold text-stone-600 hover:bg-stone-100 transition">Neraca</button>
+                <button id="btn-bukukas" onclick="switchTab('bukukas')" class="px-4 py-2 rounded-lg text-sm font-semibold text-stone-600 hover:bg-stone-100 transition">Buku Kas</button>
+            </nav>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="exportToExcel()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-3 py-2 rounded-lg transition shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l
